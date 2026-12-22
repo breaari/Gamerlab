@@ -1,122 +1,39 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useEffect } from 'react';
+import markup from './stitch.html?raw';
+export default function App() {
+ useEffect(() => {
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    const scenes = {
+      juego: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAsm4Bw_ZlxIHIkSvsmXktp6ehv6UNouBh42zio8hK9WbKnXUmxIXAuLG11WvkIbLK00wEi8Tq0_nBlkEtNCSIoux2XotnlkxwW3qxLN4_6f4T0tn7S0hSMr2SbtzcS7uiQkWSkg5iRD5pqeavGIItsjp41G_FTgi_kdzuvj7KU0LtGz_8PZCgU1J0qNx2-bFIOdGxpsQRuNrJuCpwlC-6lScz8U1HimA55CR8RormnM5_jZMuISS2Ddw',
+        caption: 'Iluminación indirecta violeta y cian sin reflejos en pantalla, panelado acústico y cableado invisible.',
+      },
+      streaming: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDbQmJ1E-0gHaKa2I4UIT9NEFm8i-hwPgIu8mcsLJyMhSDREKH_0MAorcmspIA1MdhilNwd6wvHAOZhcQo5IPY4SLWJ_bVZCl6aFt2NTlOAVughvJHv09FcwT8BZFVPrK3Gq2n3llLjCVOP7siNnfsTb6cXt7fs0YdL3U6P3ucGr4ZlZPpmCPlciEm0Z6fSwCzSw6YyTojuzSLROLwb5gxD-LkDtI7KeJqZwzaU02SL2lH5-N1zCbkYukcdPuqfDUV-Fg',
+        caption: 'Fondo escenográfico con profundidad de campo, acústica controlada y luz de recorte lista para transmitir.',
+      },
+      lounge: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAeS6kSnrWk2_JXO7YlSquDVX4laQMQnfuG8VSCHlamRmsTojN_dujNObrOWIdqcfi4DyhvYqgwKnouMDPLjJGr4x7XG5cJfLVTfWh6SaUJggaiwcZFo9MYVQMB8GpJLwO9eGGFK0rEIq3g0i_pI-d54K32F4m3f8FzVfweDrkcF4XFm1d_v8dt3iFnQOY7YwjRJzlb__NwLvNdP0G76_YYypfzYHbKIZpKo4LR0ZGrUHsdvu-KlTuvGop1QzsFAfI',
+        caption: 'Ambientación de bajo contraste para consola PlayStation, pantalla OLED y sesiones de cine nocturno.',
+      },
+    };
+    const controller = new AbortController();
+    document.querySelectorAll('.scene-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const data = scenes[btn.getAttribute('data-scene')];
+        if (!data) return;
+        document.getElementById('scene-image').src = data.img;
+        document.getElementById('scene-caption').textContent = data.caption;
+        document.querySelectorAll('.scene-btn').forEach((b) => {
+          b.classList.remove('bg-panel', 'border-violetbrand', 'text-bone');
+          b.classList.add('bg-obsidian/50', 'border-hairline', 'text-stone');
+        });
+        btn.classList.remove('bg-obsidian/50', 'border-hairline', 'text-stone');
+        btn.classList.add('bg-panel', 'border-violetbrand', 'text-bone');
+      }, { signal: controller.signal });
+    });
+    return () => controller.abort();
+  
+ }, []);
+ return <div dangerouslySetInnerHTML={{ __html: markup }} />;
 }
-
-export default App
