@@ -1,13 +1,62 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>front</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<!doctype html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMER LAB — Luz: Híbrido Perimetral × Lateral</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121014',
+            atelier: '#1A171E',
+            panel: '#221F28',
+            bone: '#F4F0E8',
+            stone: '#A8A29E',
+            hairline: '#2E2A36',
+            violetbrand: '#6D28D9',
+            violetsoft: '#DDD6FE',
+            cyanaccent: '#22D3EE',
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"Spline Sans Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; overflow: hidden; white-space: nowrap; vertical-align: middle; }
+    [hidden] { display: none !important; }
+
+    /* Alternancia Perimetral vs Lateral para equilibrar el ritmo visual */
+    .full-led-violet {
+      box-shadow: inset 0 0 120px -15px rgba(109, 40, 217, 0.22);
+      background-image:
+        linear-gradient(180deg, rgba(109, 40, 217, 0.09) 0%, transparent 18%, transparent 82%, rgba(109, 40, 217, 0.09) 100%),
+        linear-gradient(90deg, rgba(109, 40, 217, 0.12) 0%, transparent 14%, transparent 86%, rgba(109, 40, 217, 0.12) 100%);
+    }
+    .full-led-dual {
+      box-shadow:
+        inset 28px 0 110px -18px rgba(34, 211, 238, 0.15),
+        inset -28px 0 110px -18px rgba(109, 40, 217, 0.20);
+      background-image:
+        linear-gradient(90deg, rgba(34, 211, 238, 0.09) 0%, transparent 16%, transparent 84%, rgba(109, 40, 217, 0.11) 100%);
+    }
+    .wall-wash-right-cyan {
+      background-image: radial-gradient(ellipse 55% 75% at 100% 50%, rgba(34, 211, 238, 0.16), transparent 72%);
+    }
+    .wall-wash-left-cyan {
+      background-image: radial-gradient(ellipse 55% 75% at 0% 50%, rgba(34, 211, 238, 0.16), transparent 72%);
+    }
+    .wall-wash-right-violet {
+      background-image: radial-gradient(ellipse 55% 75% at 100% 50%, rgba(109, 40, 217, 0.20), transparent 72%);
+    }
+  </style>
+</head><body class="bg-obsidian text-bone font-sans antialiased selection:bg-violetbrand selection:text-bone"><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
