@@ -30,7 +30,7 @@ export default function Header() {
     <header className={`site-header fixed top-0 inset-x-0 z-50 ${menuOpen ? 'site-header-open' : ''}`}>
       <div className="header-shell">
         <a href="#inicio" className="header-logo" onClick={() => setMenuOpen(false)}>
-          <img src="/logoblanco.png" alt="GamerLab Studio" />
+          <img src="/logoblanco.png" alt="Gamer Lab" />
         </a>
 
         <nav className="desktop-nav" aria-label="Navegación principal">

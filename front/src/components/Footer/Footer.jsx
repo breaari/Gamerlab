@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-brand flex flex-col gap-4">
           <div className="flex items-center gap-3.5">
 
-            <img src="/logoblanco.png" alt="GamerLab Studio" className="w-52 h-auto max-h-20 object-contain" />
+            <img src="/logoblanco.png" alt="Gamer Lab" className="w-52 h-auto max-h-20 object-contain" />
           </div>
           <p className="section-small text-stone max-w-sm leading-relaxed">
             Estudio especializado en arquitectura interior, iluminación LED y ambientación integral de habitaciones gamer.
@@ -36,7 +36,7 @@ export default function Footer() {
 
       <div className="pt-4 select-none overflow-hidden">
         <p className="font-display font-extrabold footer-wordmark tracking-tight text-bone/[0.07] text-center">
-          GAMER LAB STUDIO
+          GAMER LAB
         </p>
       </div>
 
