@@ -30,11 +30,11 @@ export default function Atmosphere() {
   const activeScene = scenes[activeIndex]
 
   return (
-    <section id="atmosfera" className="w-full py-24 lg:py-32 bg-obsidian wall-wash-right-cyan">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section id="atmosfera" className="w-full section-space bg-obsidian wall-wash-right-cyan">
+      <div className="page-shell grid grid-cols-1 lg:grid-cols-12 section-grid items-center">
         <div className="lg:col-span-5 flex flex-col gap-7">
           <div>
-            <h2 className="font-display text-3xl lg:text-4xl font-bold text-bone text-balance">
+            <h2 className="font-display section-title font-bold text-bone text-balance">
               Un mismo espacio, tres atmósferas
             </h2>
           </div>
@@ -50,7 +50,7 @@ export default function Atmosphere() {
                   className={`text-left p-5 rounded-2xl border transition-colors ${isActive ? 'bg-panel border-violetbrand text-bone' : 'bg-obsidian/50 border-hairline text-stone hover:text-bone'}`}
                 >
                   <span className={`font-mono text-xs uppercase block mb-1 ${isActive ? 'text-cyanaccent' : 'text-stone'}`}>{scene.label}</span>
-                  <span className="font-display text-lg font-bold block">{scene.title}</span>
+                  <span className="font-display text-lg 2xl:text-xl font-bold block">{scene.title}</span>
                 </button>
               )
             })}
@@ -74,7 +74,7 @@ export default function Atmosphere() {
             </div>
           </div>
           <div className="px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm text-bone/90" aria-live="polite">
+            <p className="section-small text-bone/90" aria-live="polite">
               <span key={activeScene.id} className="atmosphere-caption">{activeScene.caption}</span>
             </p>
           </div>

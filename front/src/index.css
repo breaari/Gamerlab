@@ -1,4 +1,5 @@
 @import './styles/lighting.css';
+@import './styles/responsive.css';
 
 html { scroll-behavior: smooth; }
 body { margin: 0; }

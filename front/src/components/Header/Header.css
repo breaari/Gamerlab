@@ -1,9 +1,71 @@
-@media (max-width: 639px) {
-  header > div { padding-inline: 1rem; height: 5rem; }
-  header a[href="#inicio"] img { width: min(36vw, 9rem); }
+.site-header {
+  background: linear-gradient(to bottom, rgb(18 16 20 / 92%), rgb(18 16 20 / 48%) 65%, transparent);
 }
+.header-shell {
+  width: 100%;
+  max-width: 140rem;
+  padding-inline: var(--page-gutter);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.5rem, 1.2vw, 1.75rem);
+}
+.header-logo { display: inline-flex; justify-self: start; min-width: 0; }
+.header-logo img {
+  display: block;
+  width: clamp(7.5rem, 14vw, 17rem);
+  max-width: 100%;
+  max-height: calc(var(--header-height) - 1rem);
+  object-fit: contain;
+}
+.desktop-nav { display: none; }
+.header-actions { display: flex; align-items: center; gap: clamp(.4rem, .9vw, 1rem); justify-self: end; }
+.header-whatsapp {
+  font-size: clamp(.8rem, .95vw, 1.125rem);
+  padding: clamp(.55rem, .72vw, .85rem) clamp(.7rem, 1.25vw, 1.65rem);
+  white-space: nowrap;
+}
+.menu-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgb(244 240 232 / 25%);
+  border-radius: .75rem;
+  color: #f4f0e8;
+  background: rgb(18 16 20 / 70%);
+}
+.menu-toggle .material-symbols-outlined { font-size: 1.6rem; }
+.site-header-open { background: #121014; box-shadow: 0 18px 40px rgb(0 0 0 / 35%); }
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  padding: .5rem var(--page-gutter) 1rem;
+  max-height: calc(100svh - var(--header-height));
+  overflow-y: auto;
+}
+.mobile-nav a { padding: .8rem .6rem; border-bottom: 1px solid rgb(244 240 232 / 9%); font-size: 1rem; }
+.mobile-nav a:hover, .mobile-nav a:focus-visible { color: #22d3ee; }
 
-@media (max-height: 480px) {
-  header > div { height: 3.5rem; }
-  header a[href="#inicio"] img { max-height: 2.5rem; }
+@media (min-width: 1150px) {
+  .header-shell { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.25vw, 3rem);
+    font-size: clamp(.9rem, 1vw, 1.2rem);
+    font-weight: 500;
+    color: rgb(244 240 232 / 85%);
+    white-space: nowrap;
+  }
+  .menu-toggle, .mobile-nav { display: none; }
+}
+@media (max-width: 380px) {
+  .header-shell { gap: .4rem; }
+  .header-logo img { width: 7.25rem; }
+  .header-whatsapp { padding-inline: .55rem; gap: .25rem; }
+  .menu-toggle { width: 2.3rem; height: 2.3rem; }
 }
