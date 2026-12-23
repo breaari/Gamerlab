@@ -29,7 +29,7 @@ export default function Footer() {
           <span className="font-mono text-xs text-violetsoft uppercase">Contacto directo</span>
           <div className="flex flex-col gap-2 text-sm text-stone">
             <WhatsAppLink className="text-bone hover:text-cyanaccent transition-colors">WhatsApp · Asesoramiento personalizado</WhatsAppLink>
-            <span>Instagram · @gamerlab.ar</span>
+            <a href="https://www.instagram.com/gamerlabstudio/" target="_blank" rel="noopener noreferrer" className="hover:text-cyanaccent transition-colors">Instagram · @gamerlabstudio</a>
           </div>
         </div>
       </div>
