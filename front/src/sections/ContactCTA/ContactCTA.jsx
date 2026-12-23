@@ -12,7 +12,7 @@ export default function ContactCTA() {
       </p>
       <div className="pt-2">
         <WhatsAppLink message={EQUIPMENT_MESSAGE} className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-violetbrand hover:bg-cyanaccent hover:text-obsidian text-bone section-small font-semibold transition-colors">
-          <span>Iniciar proyecto por WhatsApp</span>
+          <span>Quiero diseñar mi espacio</span>
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
         </WhatsAppLink>
       </div>
