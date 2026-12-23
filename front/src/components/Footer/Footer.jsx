@@ -2,7 +2,7 @@ import WhatsAppLink from '../../components/WhatsAppLink/WhatsAppLink.jsx'
 
 export default function Footer() {
   return (
-    <footer id="contacto" className="pt-14 pb-10 overflow-hidden">
+    <footer id="pie" className="pt-14 pb-10 overflow-hidden">
         <div className="page-shell flex flex-col section-grid">
       <div className="footer-grid items-start">
         <div className="footer-brand flex flex-col gap-4">

@@ -5,6 +5,7 @@ import Atmosphere from './sections/Atmosphere/Atmosphere.jsx'
 import Spaces from './sections/Spaces/Spaces.jsx'
 import Models from './sections/Models/Models.jsx'
 import Equipment from './sections/Equipment/Equipment.jsx'
+import ContactCTA from './sections/ContactCTA/ContactCTA.jsx'
 import Footer from './components/Footer/Footer.jsx'
 
 export default function App() {
@@ -17,8 +18,9 @@ export default function App() {
         <Atmosphere />
         <Spaces />
         <Models />
-        <div className="w-full bg-obsidian full-led-violet closing-glow">
-          <Equipment />
+        <Equipment />
+        <div className="w-full bg-obsidian closing-glow">
+          <ContactCTA />
           <Footer />
         </div>
       </main>

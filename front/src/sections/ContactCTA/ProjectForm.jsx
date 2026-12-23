@@ -2,83 +2,72 @@ import { whatsappUrl } from '../../config/whatsapp.js'
 import './ProjectForm.css'
 
 const transformationOptions = [
-  'Transformación integral',
-  'Mejorar mi espacio actual',
-  'Necesito asesoramiento',
+  'Escala Esencial',
+  'Escala Avanzado',
+  'Escala Signature',
+  'Proyecto 100% a medida',
 ]
 
-const modelOptions = ['Esencial', 'Avanzado', 'Signature', 'Todavía no lo sé']
-
-function ChoiceGroup({ name, legend, options }) {
+function Field({ name, label, type = 'text', placeholder, autoComplete, required = false, maxLength = 120 }) {
   return (
-    <fieldset className="project-form-group">
-      <legend>{legend}</legend>
-      <div className="project-form-options">
-        {options.map((option) => (
-          <label key={option} className="project-form-option">
-            <input type="radio" name={name} value={option} required />
-            <span>{option}</span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <label className="project-form-field" htmlFor={name}>
+      <span>{label}</span>
+      <input id={name} name={name} type={type} placeholder={placeholder} autoComplete={autoComplete}
+        required={required} maxLength={maxLength} onInput={(event) => event.currentTarget.setCustomValidity('')} />
+    </label>
   )
 }
 
 export default function ProjectForm() {
   function handleSubmit(event) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const locality = String(data.get('locality') || '').trim()
-    const dimensions = String(data.get('dimensions') || '').trim()
-    if (!locality) {
-      const input = event.currentTarget.elements.namedItem('locality')
-      input.setCustomValidity('Ingresá tu localidad.')
-      input.reportValidity()
-      return
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const value = (name) => String(data.get(name) || '').trim()
+    for (const name of ['nombre', 'apellido', 'telefono', 'email']) {
+      if (!value(name)) {
+        const input = form.elements.namedItem(name)
+        input.setCustomValidity('Completá este campo.')
+        input.reportValidity()
+        return
+      }
     }
-
     const message = [
       '¡Hola! Quiero diseñar mi espacio con GAMER LAB.',
       '',
-      `Transformación: ${data.get('transformation')}`,
-      `Modelo de interés: ${data.get('model')}`,
-      `Dimensiones aproximadas: ${dimensions || 'A confirmar'}`,
-      `Localidad: ${locality}`,
-      '',
-      'Me gustaría recibir asesoramiento para mi proyecto.',
+      `Nombre y apellido: ${value('nombre')} ${value('apellido')}`,
+      `Teléfono: ${value('telefono')}`,
+      `Mail: ${value('email')}`,
+      `Transformación: ${value('transformacion')}`,
+      `Dimensiones aproximadas: ${value('dimensiones') || 'A confirmar'}`,
+      ...(value('mensaje') ? [`Sobre mi espacio: ${value('mensaje')}`] : []),
     ].join('\n')
-
     window.open(whatsappUrl(message), '_blank', 'noopener,noreferrer')
   }
 
   return (
-    <form className="project-form" onSubmit={handleSubmit} aria-labelledby="project-form-heading">
-      <div className="project-form-intro">
-        <h3 id="project-form-heading" className="font-display font-bold text-bone">Contanos sobre tu proyecto</h3>
-        <p className="section-small text-stone">Completá estas preguntas para preparar tu consulta de WhatsApp.</p>
-      </div>
-
+    <form id="contact-form" className="project-form" onSubmit={handleSubmit} aria-label="Formulario de consulta" aria-describedby="contact-submit-note">
       <div className="project-form-grid">
-        <ChoiceGroup name="transformation" legend="¿Qué tipo de transformación buscás?" options={transformationOptions} />
-        <ChoiceGroup name="model" legend="¿Cuál es tu modelo preferido?" options={modelOptions} />
-
-        <label className="project-form-field">
-          <span>Dimensiones aproximadas <span className="project-form-optional">(opcional)</span></span>
-          <input name="dimensions" type="text" maxLength={100} placeholder="Ej.: 3 × 4 metros" />
+        <Field name="nombre" label="Nombre" placeholder="Tu nombre" autoComplete="given-name" required />
+        <Field name="apellido" label="Apellido" placeholder="Tu apellido" autoComplete="family-name" required />
+        <Field name="telefono" label="Teléfono" type="tel" placeholder="+54 9 11 ..." autoComplete="tel" required maxLength={40} />
+        <Field name="email" label="Mail" type="email" placeholder="tu@mail.com" autoComplete="email" required maxLength={254} />
+        <label className="project-form-field" htmlFor="transformacion">
+          <span>¿Qué tipo de transformación buscás?</span>
+          <select id="transformacion" name="transformacion" defaultValue={transformationOptions[0]}>
+            {transformationOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
         </label>
-
-        <label className="project-form-field">
-          <span>¿En qué localidad estás?</span>
-          <input name="locality" type="text" autoComplete="address-level2" maxLength={100} placeholder="Tu localidad" required onInput={(event) => event.currentTarget.setCustomValidity('')} />
-        </label>
+        <Field name="dimensiones" label={<>Dimensiones aproximadas <span className="project-form-optional">(opcional)</span></>}
+          placeholder="Ej: 3,5m x 4m" />
       </div>
-
+      <label className="project-form-field" htmlFor="mensaje">
+        <span>Contanos más sobre tu espacio</span>
+        <textarea id="mensaje" name="mensaje" rows={4} maxLength={1500} placeholder="Escribí acá tus ideas, estilo o requerimientos..." />
+      </label>
       <div className="project-form-actions">
-        <button type="submit" className="project-form-submit inline-flex items-center justify-center gap-2 rounded-full bg-violetbrand hover:bg-cyanaccent hover:text-obsidian text-bone font-semibold transition-colors">
-          <span>Continuar por WhatsApp</span>
-          <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
-        </button>
+        <p id="contact-submit-note" className="project-form-note">Se abrirá WhatsApp con tu consulta lista para enviar.</p>
+        <button type="submit" className="project-form-submit">Enviar consulta</button>
       </div>
     </form>
   )
