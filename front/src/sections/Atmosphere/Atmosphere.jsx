@@ -77,7 +77,6 @@ export default function Atmosphere() {
             <p className="text-sm text-bone/90" aria-live="polite">
               <span key={activeScene.id} className="atmosphere-caption">{activeScene.caption}</span>
             </p>
-            <span className="font-mono text-xs uppercase text-cyanaccent shrink-0">ESCENA ACTIVA</span>
           </div>
         </div>
       </div>
