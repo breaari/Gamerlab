@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './Atmosphere.css'
 
 const scenes = [
   {
@@ -25,8 +26,8 @@ const scenes = [
 ]
 
 export default function Atmosphere() {
-  const [activeId, setActiveId] = useState(scenes[0].id)
-  const activeScene = scenes.find((scene) => scene.id === activeId)
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeScene = scenes[activeIndex]
 
   return (
     <section id="atmosfera" className="w-full py-24 lg:py-32 bg-obsidian wall-wash-right-cyan">
@@ -38,14 +39,14 @@ export default function Atmosphere() {
             </h2>
           </div>
           <div className="flex flex-col gap-3">
-            {scenes.map((scene) => {
-              const isActive = scene.id === activeId
+            {scenes.map((scene, index) => {
+              const isActive = index === activeIndex
               return (
                 <button
                   key={scene.id}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setActiveId(scene.id)}
+                  onClick={() => setActiveIndex(index)}
                   className={`text-left p-5 rounded-2xl border transition-colors ${isActive ? 'bg-panel border-violetbrand text-bone' : 'bg-obsidian/50 border-hairline text-stone hover:text-bone'}`}
                 >
                   <span className={`font-mono text-xs uppercase block mb-1 ${isActive ? 'text-cyanaccent' : 'text-stone'}`}>{scene.label}</span>
@@ -55,12 +56,27 @@ export default function Atmosphere() {
             })}
           </div>
         </div>
-        <div className="lg:col-span-7 flex flex-col gap-4">
-          <div className="rounded-2xl overflow-hidden border border-hairline bg-obsidian">
-            <img src={activeScene.image} alt={activeScene.title} className="w-full aspect-[16/10] object-cover" />
+        <div className="lg:col-span-7 min-w-0 flex flex-col gap-4">
+          <div className="atmosphere-viewport rounded-2xl border border-hairline bg-obsidian">
+            <div
+              className="atmosphere-track"
+              style={{ transform: `translate3d(-${activeIndex * 100}%, 0, 0)` }}
+            >
+              {scenes.map((scene, index) => (
+                <div
+                  key={scene.id}
+                  className="atmosphere-slide"
+                  aria-hidden={activeIndex !== index}
+                >
+                  <img src={scene.image} alt={scene.title} draggable={false} />
+                </div>
+              ))}
+            </div>
           </div>
           <div className="px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm text-bone/90" aria-live="polite">{activeScene.caption}</p>
+            <p className="text-sm text-bone/90" aria-live="polite">
+              <span key={activeScene.id} className="atmosphere-caption">{activeScene.caption}</span>
+            </p>
             <span className="font-mono text-xs uppercase text-cyanaccent shrink-0">ESCENA ACTIVA</span>
           </div>
         </div>
