@@ -30,7 +30,6 @@ export default function Footer() {
           <div className="flex flex-col gap-2 text-sm text-stone">
             <WhatsAppLink className="text-bone hover:text-cyanaccent transition-colors">WhatsApp · Asesoramiento personalizado</WhatsAppLink>
             <span>Instagram · @gamerlab.ar</span>
-            <span>Proyectos en toda Argentina</span>
           </div>
         </div>
       </div>
