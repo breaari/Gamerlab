@@ -3,7 +3,7 @@ import { EQUIPMENT_MESSAGE } from '../../config/whatsapp.js'
 
 export default function ContactCTA() {
   return (
-    <div className="py-8 text-center flex flex-col items-center gap-5 max-w-4xl mx-auto">
+    <div id="iniciar-proyecto" className="py-8 text-center flex flex-col items-center gap-5 max-w-4xl mx-auto">
       <h2 className="font-display section-title-large font-bold text-bone text-balance">
         ¿Listo para diseñar tu propio espacio?
       </h2>

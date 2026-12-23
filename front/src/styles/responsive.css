@@ -18,7 +18,7 @@
 .section-copy { font-size: clamp(1rem, 1.15vw, 1.25rem); line-height: 1.65; }
 .section-small { font-size: clamp(.875rem, .96vw, 1.1rem); }
 .section-grid > *, .model-card > *, .footer-grid > * { min-width: 0; }
-main section[id], #contacto { scroll-margin-top: var(--header-height); }
+main section[id], #contacto, #iniciar-proyecto { scroll-margin-top: var(--header-height); }
 #inicio { scroll-margin-top: 0; }
 a:focus-visible, button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 4px; }
 @media (max-height: 480px) { :root { --header-height: 3.5rem; } }

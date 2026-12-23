@@ -7,7 +7,7 @@ const links = [
   { href: '#espacios', label: 'Espacios' },
   { href: '#modelos', label: 'Modelos' },
   { href: '#equipamiento', label: 'Equipamiento' },
-  { href: '#contacto', label: 'Contacto' },
+  { href: '#contacto', mobileHref: '#iniciar-proyecto', label: 'Contacto' },
 ]
 
 export default function Header() {
@@ -58,8 +58,8 @@ export default function Header() {
       </div>
 
       <nav id="mobile-navigation" className="mobile-nav" aria-label="Navegación móvil" hidden={!menuOpen}>
-        {links.map(({ href, label }) => (
-          <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+        {links.map(({ href, mobileHref, label }) => (
+          <a key={href} href={mobileHref ?? href} onClick={() => setMenuOpen(false)}>{label}</a>
         ))}
       </nav>
     </header>
