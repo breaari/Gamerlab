@@ -1,9 +1,10 @@
 import WhatsAppLink from '../../components/WhatsAppLink/WhatsAppLink.jsx'
 import { EQUIPMENT_MESSAGE } from '../../config/whatsapp.js'
+import ProjectForm from './ProjectForm.jsx'
 
 export default function ContactCTA() {
   return (
-    <div id="iniciar-proyecto" className="py-8 text-center flex flex-col items-center gap-5 max-w-4xl mx-auto">
+    <div id="iniciar-proyecto" className="w-full py-8 text-center flex flex-col items-center gap-5 max-w-4xl mx-auto">
       <h2 className="font-display section-title-large font-bold text-bone text-balance">
         ¿Listo para diseñar tu propio espacio?
       </h2>
@@ -16,6 +17,7 @@ export default function ContactCTA() {
           <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
         </WhatsAppLink>
       </div>
+      <ProjectForm />
     </div>
   )
 }
