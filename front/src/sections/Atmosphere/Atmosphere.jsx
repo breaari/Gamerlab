@@ -26,7 +26,7 @@ const scenes = [
   },
 ]
 
-const desktopQuery = '(min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)'
+const desktopQuery = '(min-width: 1024px) and (min-height: 560px) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
 
 function getScrollRange(track, stage) {
   if (!track || !stage || getComputedStyle(stage).position !== 'sticky') return null
@@ -138,6 +138,18 @@ export default function Atmosphere() {
                 <span key={activeScene.id} className="atmosphere-caption">{activeScene.caption}</span>
               </p>
             </div>
+          </div>
+          <div className="atmosphere-mobile-list">
+            {scenes.map(scene => (
+              <article className="atmosphere-mobile-scene" key={scene.id}>
+                <div className="atmosphere-mobile-heading">
+                  <p className="font-mono text-xs uppercase">{scene.label}</p>
+                  <h3 className="font-display font-bold text-bone">{scene.title}</h3>
+                </div>
+                <img src={scene.image} alt={scene.title} loading="lazy" decoding="async" draggable={false} />
+                <p className="section-small text-bone/90 atmosphere-mobile-caption">{scene.caption}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

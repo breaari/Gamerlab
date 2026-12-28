@@ -30,10 +30,28 @@
 #atmosfera .atmosphere-option[aria-pressed="true"] > span:first-child { color: #22d3ee; }
 #atmosfera .atmosphere-viewport { border-radius: 1rem; border: 1px solid #2e2a36; background: #121014; }
 #atmosfera .atmosphere-description { padding-inline: .25rem; }
-@media (min-width: 1024px) {
-  #atmosfera .atmosphere-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+/* Show every scene in normal document order on touch / compact screens. */
+#atmosfera .atmosphere-options, #atmosfera .atmosphere-media { display: none; }
+#atmosfera .atmosphere-stage { align-items: start; }
+#atmosfera .atmosphere-mobile-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 6vw, 4rem);
+  min-width: 0;
 }
-@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+#atmosfera .atmosphere-mobile-scene { display: flex; flex-direction: column; gap: .85rem; min-width: 0; }
+#atmosfera .atmosphere-mobile-heading { display: flex; flex-direction: column; gap: .4rem; }
+#atmosfera .atmosphere-mobile-heading > p { margin: 0; color: #22d3ee; font-size: .75rem; letter-spacing: .055em; }
+#atmosfera .atmosphere-mobile-heading h3 { margin: 0; font-size: clamp(1.25rem, 3.8vw, 1.7rem); line-height: 1.2; }
+#atmosfera .atmosphere-mobile-scene img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 1rem; background: #121014; }
+#atmosfera .atmosphere-mobile-caption { margin: 0; line-height: 1.55; }
+@media (min-width: 1024px) {
+  #atmosfera .atmosphere-mobile-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+}
+@media (min-width: 1024px) and (min-height: 560px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #atmosfera .atmosphere-mobile-list { display: none; }
+  #atmosfera .atmosphere-options, #atmosfera .atmosphere-media { display: flex; }
+  #atmosfera .atmosphere-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
   #atmosfera { padding-block: clamp(1.5rem, 4svh, 4rem); }
   #atmosfera .atmosphere-scroll {
     --atmosphere-stage-height: calc(100svh - var(--header-height) - 1rem);
