@@ -1,5 +1,6 @@
 @import './styles/lighting.css';
 @import './styles/responsive.css';
+@import './sections/Models/Models.css';
 
 html { scroll-behavior: smooth; }
 body { margin: 0; }

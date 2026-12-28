@@ -24,8 +24,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #22d3ee; outline-offs
 @media (max-height: 480px) { :root { --header-height: 3.5rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-.model-card h3 { font-size: clamp(1.5rem, 2vw, 2.5rem); }
-.model-cta a { max-width: 100%; text-align: center; justify-content: center; }
 
 .spaces-image { position: relative; aspect-ratio: 16 / 10; min-height: 0; overflow: hidden; }
 .spaces-image > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

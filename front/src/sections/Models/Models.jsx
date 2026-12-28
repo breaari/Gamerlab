@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import ModelCard from './ModelCard.jsx'
 import { models } from './models.js'
-import './Models.css'
 
-const desktopQuery = '(min-width: 1024px) and (min-height: 560px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+const desktopQuery = '(min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)'
 
 export default function Models() {
   const trackRef = useRef(null)
   const stageRef = useRef(null)
   const [active, setActive] = useState(0)
+  const [desktop, setDesktop] = useState(() => window.matchMedia(desktopQuery).matches)
 
   useEffect(() => {
     const media = window.matchMedia(desktopQuery)
@@ -31,12 +31,13 @@ export default function Models() {
     schedule()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
-    media.addEventListener('change', schedule)
+    const updateMedia = () => { setDesktop(media.matches); schedule() }
+    media.addEventListener('change', updateMedia)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
-      media.removeEventListener('change', schedule)
+      media.removeEventListener('change', updateMedia)
     }
   }, [])
 
@@ -46,6 +47,7 @@ export default function Models() {
     if (!track || !stage) return
     const top = parseFloat(getComputedStyle(stage).top) || 0
     const distance = track.offsetHeight - stage.offsetHeight
+    if (distance <= 0) { setActive(index); return }
     const start = track.getBoundingClientRect().top + window.scrollY - top
     window.scrollTo({ top: start + distance * index / (models.length - 1), behavior: 'smooth' })
   }
@@ -53,22 +55,22 @@ export default function Models() {
   return (
     <section id="modelos" className="w-full section-space bg-obsidian wall-wash-left-cyan">
       <div ref={trackRef} className="models-track">
-        <div ref={stageRef} className="page-shell models-stage">
-          <div className="models-heading">
-            <div className="models-intro">
+        <div ref={stageRef} className="page-shell models-stage flex flex-col gap-8">
+          <div className="models-heading flex flex-col gap-5">
+            <div className="models-intro flex flex-col gap-3">
               <h2 className="font-display section-title-large font-bold text-bone">Elegí tu escala de diseño</h2>
               <p className="section-copy text-stone">Tres categorías de transformación, más proyectos completamente a medida según tus dimensiones.</p>
             </div>
-            <div className="models-switch" role="group" aria-label="Elegir escala de diseño">
+            <div className="models-switch flex flex-wrap items-center gap-2 rounded-full" hidden={!desktop} role="group" aria-label="Elegir escala de diseño">
               {models.map((model, index) => (
-                <button type="button" key={model.name} aria-pressed={active === index} onClick={() => selectModel(index)}>
+                <button type="button" key={model.name} className={`rounded-full px-4 py-2 text-sm font-semibold ${active === index ? 'bg-cyanaccent text-obsidian' : 'bg-atelier text-stone'}`} aria-pressed={active === index} onClick={() => selectModel(index)}>
                   {model.name}
                 </button>
               ))}
             </div>
           </div>
-          <div className="models-cards">
-            {models.map((model, index) => <ModelCard key={model.name} model={model} active={active === index} />)}
+          <div className="models-cards flex flex-col gap-12">
+            {models.map((model, index) => <ModelCard key={model.name} model={model} active={active === index} hidden={desktop && active !== index} />)}
           </div>
         </div>
       </div>

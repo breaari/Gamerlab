@@ -32,7 +32,7 @@ export default function ModelPreviewVideo({ src, poster, name, paused }) {
   }, [paused])
 
   return (
-    <video ref={ref} src={src} poster={poster} className="model-preview-video"
+    <video ref={ref} src={src} poster={poster} className="model-preview-video block w-full aspect-video object-contain"
       muted loop playsInline controls preload="none" aria-label={`Recorrido en video del modelo ${name}`}>
       Tu navegador no permite reproducir este video. <a href={src}>Abrir video</a>.
     </video>
