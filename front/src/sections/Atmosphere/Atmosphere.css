@@ -1,3 +1,65 @@
+/* Keep the desktop composition in view as normal page scrolling advances the scenes. */
+#atmosfera .atmosphere-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap, 2rem);
+  align-items: center;
+}
+#atmosfera .atmosphere-controls, #atmosfera .atmosphere-media {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+#atmosfera .atmosphere-media { gap: 1rem; }
+#atmosfera .atmosphere-options { display: flex; flex-direction: column; gap: .75rem; }
+#atmosfera .atmosphere-option {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  text-align: left;
+  padding: 1.25rem;
+  border: 1px solid #2e2a36;
+  border-radius: 1rem;
+  background: rgb(18 16 20 / 50%);
+  color: #a8a29e;
+  cursor: pointer;
+  transition: background 250ms, border-color 250ms, color 250ms;
+}
+#atmosfera .atmosphere-option[aria-pressed="true"] { background: #1c1921; border-color: #6d28d9; color: #f4f0e8; }
+#atmosfera .atmosphere-option[aria-pressed="true"] > span:first-child { color: #22d3ee; }
+#atmosfera .atmosphere-viewport { border-radius: 1rem; border: 1px solid #2e2a36; background: #121014; }
+#atmosfera .atmosphere-description { padding-inline: .25rem; }
+@media (min-width: 1024px) {
+  #atmosfera .atmosphere-stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+@media (min-width: 1024px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  #atmosfera { padding-block: clamp(1.5rem, 4svh, 4rem); }
+  #atmosfera .atmosphere-scroll {
+    --atmosphere-stage-height: calc(100svh - var(--header-height) - 1rem);
+    --atmosphere-step: clamp(380px, 70svh, 720px);
+    height: calc(var(--atmosphere-stage-height) + 2 * var(--atmosphere-step));
+  }
+  #atmosfera .atmosphere-stage {
+    position: sticky;
+    top: var(--header-height);
+    height: var(--atmosphere-stage-height);
+    padding-block: .5rem;
+    box-sizing: border-box;
+    gap: clamp(1.25rem, 3vw, 4rem);
+  }
+  #atmosfera .atmosphere-controls { gap: clamp(.7rem, 2.5svh, 1.75rem); }
+  #atmosfera .atmosphere-controls h2 { font-size: clamp(1.65rem, min(2.65vw, 5.4svh), 3.35rem); line-height: 1.15; }
+  #atmosfera .atmosphere-options { gap: clamp(.4rem, 1.2svh, .75rem); }
+  #atmosfera .atmosphere-option { padding: clamp(.55rem, 1.6svh, 1.25rem) clamp(.75rem, 1.6vw, 1.25rem); }
+  #atmosfera .atmosphere-option > span:first-child { font-size: clamp(.7rem, 1.65svh, .8rem); }
+  #atmosfera .atmosphere-option > span:last-child { font-size: clamp(.95rem, min(1.4vw, 3svh), 1.25rem); line-height: 1.3; }
+  #atmosfera .atmosphere-media { gap: .8rem; }
+  #atmosfera .atmosphere-viewport { max-height: calc(var(--atmosphere-stage-height) - 6rem); }
+  #atmosfera .atmosphere-description { min-height: 3.5rem; }
+  #atmosfera .atmosphere-description p { margin: 0; font-size: clamp(.85rem, min(1.1vw, 2.3svh), 1.1rem); line-height: 1.45; }
+}
+
 /* Keep every scene mounted so the next image is ready before it slides in. */
 .atmosphere-viewport {
   aspect-ratio: 16 / 10;
@@ -9,7 +71,7 @@
   display: flex;
   width: 100%;
   height: 100%;
-  transition: transform 760ms cubic-bezier(0.25, 0.8, 0.2, 1);
+  transition: transform 900ms cubic-bezier(0.25, 0.8, 0.2, 1);
 }
 
 .atmosphere-slide {
@@ -37,5 +99,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .atmosphere-track { transition: none; }
-  .atmosphere-caption { animation: none; }
+  .atmosphere-caption, #atmosfera .atmosphere-option { animation: none; transition: none; }
 }
