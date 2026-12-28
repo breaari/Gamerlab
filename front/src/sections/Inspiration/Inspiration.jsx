@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { inspirationImages } from '../../config/media.js'
-import MediaDialog from '../../components/MediaDialog/MediaDialog.jsx'
+import InspirationGallery from './InspirationGallery.jsx'
 import './Inspiration.css'
 
 const styles = [
@@ -30,7 +30,7 @@ export default function Inspiration() {
             </button>
           ))}
         </div>
-        {selected !== null && <MediaDialog title="Inspiración para tu espacio" images={styles} initialIndex={selected} onClose={() => setSelected(null)} />}
+        {selected !== null && <InspirationGallery images={styles} initialIndex={selected} onClose={() => setSelected(null)} />}
       </div>
     </section>
   )
