@@ -1,0 +1,29 @@
+.media-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  box-sizing: border-box;
+  width: min(94vw, 76rem);
+  max-width: 94vw;
+  max-height: 94vh;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #393344;
+  border-radius: 1rem;
+  background: #121014;
+  color: #f4f0e8;
+  overflow: auto;
+  color-scheme: dark;
+}
+.media-dialog::backdrop { background: rgb(7 6 10 / 88%); backdrop-filter: blur(5px); }
+.media-dialog-panel { display: flex; flex-direction: column; gap: .6rem; padding: clamp(.65rem, 1.5vw, 1.25rem); }
+.media-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.media-dialog-header h2 { font-size: clamp(1rem, 1.7vw, 1.5rem); }
+.media-dialog-close { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; font: 1.9rem/1 Arial, sans-serif; border: 1px solid #393344; border-radius: 50%; }
+.media-dialog-close:hover { border-color: #22d3ee; }
+.media-dialog-image { position: relative; min-width: 0; background: #0c0b0e; border-radius: .65rem; overflow: hidden; }
+.media-dialog-image img, .media-dialog-video {
+  display: block; width: 100%; max-height: 73vh; max-height: 73dvh; object-fit: contain; background: #0c0b0e; border-radius: .65rem;
+}
+.media-dialog-video { min-height: 10rem; }
+.media-dialog-caption { color: #a8a29e; font-size: .875rem; text-align: center; }

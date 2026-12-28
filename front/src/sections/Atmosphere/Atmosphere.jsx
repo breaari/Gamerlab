@@ -1,3 +1,4 @@
+import { inspirationImages } from '../../config/media.js'
 import { useState } from 'react'
 import './Atmosphere.css'
 
@@ -6,15 +7,15 @@ const scenes = [
     id: 'juego',
     label: 'COMPETITIVO',
     title: 'Inmersión & RGB Calibrado',
-    image: '/img_hero.png',
+    image: inspirationImages.competitive,
     caption: 'Iluminación indirecta violeta y cian sin reflejos en pantalla, panelado acústico y cableado invisible.',
   },
   {
     id: 'streaming',
     label: 'CREACIÓN & STREAM',
     title: 'Fondo Escenográfico & Acústica',
-    image: '/img_stream.jpg',
-    caption: 'Fondo escenográfico con profundidad de campo, acústica controlada y luz de recorte lista para transmitir.',
+    image: inspirationImages.stream,
+    caption: 'Ambientación escenográfica con iluminación RGB, micrófono de brazo y un espacio pensado para crear contenido.',
   },
   {
     id: 'lounge',

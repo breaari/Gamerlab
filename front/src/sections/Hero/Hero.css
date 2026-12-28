@@ -38,6 +38,7 @@
 }
 
 @media (max-width: 639px) {
+  #inicio .hero-background { object-position: 32% center; }
   #inicio .hero-content { padding-inline: 1rem; }
   #inicio .hero-actions { width: 100%; max-width: 24rem; flex-direction: column; }
   #inicio .hero-actions a { width: 100%; }

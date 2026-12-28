@@ -1,10 +1,11 @@
+import { inspirationImages } from '../../config/media.js'
 import './Hero.css'
 import WhatsAppLink from '../../components/WhatsAppLink/WhatsAppLink.jsx'
 
 export default function Hero() {
   return (
     <section id="inicio" className="relative flex flex-col justify-end overflow-hidden">
-      <img src="/img_hero.png" alt="Habitación gamer arquitectónica GAMER LAB" className="absolute inset-0 w-full h-full object-cover object-center" />
+      <img src={inspirationImages.hero} alt="Habitación gamer con luces violetas y cian y techo de nubes luminosas" fetchPriority="high" className="hero-background absolute inset-0 w-full h-full object-cover object-center" />
       <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/30"></div>
 
       <div className="hero-content relative z-10 mx-auto px-6 text-center flex flex-col items-center">

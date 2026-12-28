@@ -21,6 +21,7 @@ export default function Footer() {
             <a href="#atmosfera" className="hover:text-bone transition-colors">Atmósferas</a>
             <a href="#espacios" className="hover:text-bone transition-colors">Transformación</a>
             <a href="#modelos" className="hover:text-bone transition-colors">Escalas de diseño</a>
+            <a href="#inspiracion" className="hover:text-bone transition-colors">Inspiración</a>
             <a href="#equipamiento" className="hover:text-bone transition-colors">Equipamiento</a>
           </nav>
         </div>

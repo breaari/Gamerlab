@@ -6,6 +6,7 @@ const links = [
   { href: '#atmosfera', label: 'Atmósfera' },
   { href: '#espacios', label: 'Espacios' },
   { href: '#modelos', label: 'Modelos' },
+  { href: '#inspiracion', label: 'Inspiración' },
   { href: '#equipamiento', label: 'Equipamiento' },
   { href: '#contacto', label: 'Contacto' },
 ]

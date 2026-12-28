@@ -1,3 +1,4 @@
+import { inspirationImages } from '../../config/media.js'
 import WhatsAppLink from '../../components/WhatsAppLink/WhatsAppLink.jsx'
 import { EQUIPMENT_MESSAGE } from '../../config/whatsapp.js'
 
@@ -8,7 +9,7 @@ export default function Equipment() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 section-grid items-center">
           <div className="lg:col-span-6">
-            <img src="/img_equipamientoespecializado.png" alt="Equipamiento y setup gamer profesional" className="w-full aspect-[16/10] object-cover rounded-2xl border border-hairline" />
+            <img src={inspirationImages.equipment} alt="Setup con triple monitor, PC gamer y periféricos" loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover rounded-2xl border border-hairline" />
           </div>
           <div className="lg:col-span-6 flex flex-col gap-6">
             <h2 className="font-display section-title font-bold text-bone text-balance">

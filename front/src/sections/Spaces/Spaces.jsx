@@ -1,9 +1,10 @@
+import { inspirationImages } from '../../config/media.js'
 export default function Spaces() {
   return (
     <section id="espacios" className="w-full bg-obsidian full-led-dual">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         <div className="spaces-image">
-          <img src="/img_espaciopropio.png" alt="Estudio gamer y streaming" className="w-full h-full object-cover" />
+          <img src={inspirationImages.spaces} alt="Dormitorio gamer con escritorio, revestimiento y estanterías a medida" loading="lazy" decoding="async" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-b from-obsidian/75 via-transparent to-obsidian/75 pointer-events-none"></div>
           <div className="hidden lg:block absolute inset-y-0 right-0 w-36 bg-gradient-to-l from-obsidian to-transparent pointer-events-none"></div>
         </div>

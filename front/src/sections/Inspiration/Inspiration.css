@@ -1,0 +1,11 @@
+.inspiration-layout { display: flex; flex-direction: column; gap: clamp(1.5rem, 3.5vw, 3rem); }
+.inspiration-heading { display: flex; flex-direction: column; gap: .8rem; max-width: 56rem; }
+.inspiration-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.85rem, 1.8vw, 1.5rem); }
+.inspiration-tile { position: relative; display: block; text-align: left; overflow: hidden; border-radius: 1rem; border: 1px solid #2e2a36; background: #1a171e; color: #f4f0e8; cursor: zoom-in; }
+.inspiration-tile img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 400ms ease; }
+.inspiration-tile:hover img { transform: scale(1.035); }
+.inspiration-label { position: absolute; inset: auto 0 0; display: flex; gap: .75rem; align-items: center; justify-content: space-between; padding: 2.5rem clamp(1rem, 2vw, 1.5rem) 1rem; background: linear-gradient(transparent, rgb(18 16 20 / 94%)); font-size: clamp(1rem, 1.6vw, 1.5rem); }
+.inspiration-label .material-symbols-outlined { font-size: 1.4rem; flex-shrink: 0; }
+@media (min-width: 640px) { .inspiration-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1600px) { .inspiration-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .inspiration-tile img { transition: none; } }

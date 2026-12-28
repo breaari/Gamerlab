@@ -55,7 +55,7 @@
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: clamp(1rem, 2.25vw, 3rem);
+    gap: clamp(.75rem, 1.65vw, 2.5rem);
     font-size: clamp(.9rem, 1vw, 1.2rem);
     font-weight: 500;
     color: rgb(244 240 232 / 85%);
