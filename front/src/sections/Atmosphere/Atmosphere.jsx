@@ -21,8 +21,8 @@ const scenes = [
     id: 'lounge',
     label: 'RELAX & CINE',
     title: 'Consola PlayStation & Cine',
-    image: '/img_cine.jpg',
-    caption: 'Ambientación de bajo contraste para consola PlayStation, pantalla OLED y sesiones de cine nocturno.',
+    image: '/img_cine.webp',
+    caption: 'Iluminación ambiental RGB, pantalla OLED, consola PlayStation y un espacio pensado para disfrutar del cine y el juego.',
   },
 ]
 
