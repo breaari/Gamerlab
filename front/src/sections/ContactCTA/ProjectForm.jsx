@@ -46,7 +46,7 @@ export default function ProjectForm() {
   }
 
   return (
-    <form id="contact-form" className="project-form" onSubmit={handleSubmit} aria-label="Formulario de consulta" aria-describedby="contact-submit-note">
+    <form id="contact-form" className="project-form" onSubmit={handleSubmit} aria-label="Formulario de consulta">
       <div className="project-form-grid">
         <Field name="nombre" label="Nombre" placeholder="Tu nombre" autoComplete="given-name" required />
         <Field name="apellido" label="Apellido" placeholder="Tu apellido" autoComplete="family-name" required />
@@ -66,7 +66,6 @@ export default function ProjectForm() {
         <textarea id="mensaje" name="mensaje" rows={4} maxLength={1500} placeholder="Escribí acá tus ideas, estilo o requerimientos..." />
       </label>
       <div className="project-form-actions">
-        <p id="contact-submit-note" className="project-form-note">Se abrirá WhatsApp con tu consulta lista para enviar.</p>
         <button type="submit" className="project-form-submit">Enviar consulta</button>
       </div>
     </form>

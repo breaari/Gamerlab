@@ -27,3 +27,9 @@
 }
 .media-dialog-video { min-height: 10rem; }
 .media-dialog-caption { color: #a8a29e; font-size: .875rem; text-align: center; }
+
+/* Shared controls for image galleries. */
+.gallery-arrow { position: absolute; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgb(244 240 232 / 30%); border-radius: 50%; background: rgb(18 16 20 / 80%); color: #f4f0e8; font: 2rem/1 Arial, sans-serif; }
+.gallery-arrow:hover { border-color: #22d3ee; background: #221f28; }
+.gallery-prev { left: .6rem; }
+.gallery-next { right: .6rem; }
