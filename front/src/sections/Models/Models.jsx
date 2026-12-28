@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import ModelCard from './ModelCard.jsx'
 import { models } from './models.js'
 
@@ -7,8 +7,22 @@ const desktopQuery = '(min-width: 1024px) and (min-height: 560px) and (prefers-r
 export default function Models() {
   const trackRef = useRef(null)
   const stageRef = useRef(null)
-  const [active, setActive] = useState(0)
+  const [{ active, previous }, setSelection] = useState({ active: 0, previous: null })
   const [desktop, setDesktop] = useState(() => window.matchMedia(desktopQuery).matches)
+
+  const changeModel = useCallback((index, animated = true) => {
+    setSelection(current => current.active === index
+      ? current
+      : { active: index, previous: animated ? current.active : null })
+  }, [])
+
+  useEffect(() => {
+    if (previous === null) return
+    const timer = window.setTimeout(() => {
+      setSelection(current => ({ ...current, previous: null }))
+    }, 950)
+    return () => window.clearTimeout(timer)
+  }, [active, previous])
 
   useEffect(() => {
     const media = window.matchMedia(desktopQuery)
@@ -23,7 +37,7 @@ export default function Models() {
       const distance = track.offsetHeight - stage.offsetHeight
       if (distance <= 0) return
       const progress = Math.max(0, Math.min(1, (top - track.getBoundingClientRect().top) / distance))
-      setActive(Math.round(progress * (models.length - 1)))
+      changeModel(Math.round(progress * (models.length - 1)), getComputedStyle(stage).position === 'sticky')
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(update)
@@ -39,7 +53,7 @@ export default function Models() {
       window.removeEventListener('resize', schedule)
       media.removeEventListener('change', updateMedia)
     }
-  }, [])
+  }, [changeModel])
 
   function selectModel(index) {
     const track = trackRef.current
@@ -47,7 +61,7 @@ export default function Models() {
     if (!track || !stage) return
     const top = parseFloat(getComputedStyle(stage).top) || 0
     const distance = track.offsetHeight - stage.offsetHeight
-    if (distance <= 0) { setActive(index); return }
+    if (distance <= 0) { changeModel(index, false); return }
     const start = track.getBoundingClientRect().top + window.scrollY - top
     window.scrollTo({ top: start + distance * index / (models.length - 1), behavior: 'smooth' })
   }
@@ -70,7 +84,7 @@ export default function Models() {
             </div>
           </div>
           <div className="models-cards flex flex-col gap-12">
-            {models.map((model, index) => <ModelCard key={model.name} model={model} active={active === index} hidden={desktop && active !== index} />)}
+            {models.map((model, index) => <ModelCard key={model.name} model={model} active={active === index} leaving={desktop && previous === index} hidden={desktop && active !== index && previous !== index} />)}
           </div>
         </div>
       </div>

@@ -11,14 +11,21 @@
   gap: clamp(1.25rem, 3.5vw, 3rem);
   min-width: 0;
 }
-#modelos .model-video-wrap { min-width: 0; border-radius: clamp(.7rem, 1.3vw, 1.25rem); overflow: hidden; background: #0c0b0e; }
-#modelos .model-preview-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0c0b0e; }
+#modelos .model-video-wrap { position: relative; min-width: 0; border-radius: clamp(.7rem, 1.3vw, 1.25rem); overflow: hidden; background: #0c0b0e; }
+#modelos .model-preview-video, #modelos .model-preview-image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #0c0b0e; }
+#modelos .model-preview-video[hidden] { display: none !important; }
+#modelos .model-preview-image { animation: model-photo-enter 350ms ease-out both; }
+#modelos .model-return-video { position: absolute; bottom: .8rem; right: .8rem; display: inline-flex; align-items: center; gap: .5rem; padding: .6rem .95rem; border: 1px solid rgb(255 255 255 / 25%); border-radius: 999px; background: rgb(12 11 14 / 88%); color: #f4f0e8; font-size: .85rem; font-weight: 600; cursor: pointer; }
+#modelos .model-return-video:hover { background: #1a171e; }
+#modelos .model-return-video:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+@keyframes model-photo-enter { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #modelos .model-preview-image { animation: none; } }
 #modelos .model-details { min-width: 0; display: flex; flex-direction: column; gap: clamp(.8rem, 1.4vw, 1.3rem); }
 #modelos .model-card h3 { font-size: clamp(1.85rem, 3vw, 3.5rem); line-height: 1.05; }
 #modelos .model-gallery { min-width: 0; }
 #modelos .model-thumbnails { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.4rem, .8vw, .8rem); }
-#modelos .model-thumbnails button { display: block; position: relative; overflow: hidden; border-radius: .6rem; background: #1a171e; cursor: zoom-in; }
-#modelos .model-thumbnails button:hover { outline: 2px solid #22d3ee; outline-offset: 2px; }
+#modelos .model-thumbnails button { display: block; position: relative; overflow: hidden; border-radius: .6rem; background: #1a171e; cursor: pointer; }
+#modelos .model-thumbnails button:hover, #modelos .model-thumbnails button:focus-visible, #modelos .model-thumbnails button[aria-pressed='true'] { outline: 2px solid #22d3ee; outline-offset: 2px; }
 #modelos .model-thumbnails img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
 #modelos .model-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
 #modelos .model-cta a { max-width: 100%; text-align: center; justify-content: center; }
@@ -29,7 +36,7 @@
   #modelos { padding-block: clamp(1.5rem, 4svh, 4rem); }
   #modelos .models-track {
     --model-stage-height: calc(100svh - var(--header-height) - 1rem);
-    --model-step: clamp(280px, 48svh, 500px);
+    --model-step: clamp(380px, 70svh, 720px);
     height: calc(var(--model-stage-height) + 2 * var(--model-step));
   }
   #modelos .models-stage {
@@ -50,14 +57,16 @@
   #modelos .models-switch button { padding: .65rem clamp(.65rem, 1.2vw, 1.25rem); border-radius: 999px; font-size: clamp(.7rem, .88vw, .95rem); font-weight: 600; color: #a8a29e; transition: color 180ms, background 180ms; }
   #modelos .models-switch button:hover { color: #f4f0e8; }
   #modelos .models-switch button[aria-pressed="true"] { color: #121014; background: #22d3ee; }
-  #modelos .models-cards { min-width: 0; min-height: 0; display: grid; align-items: center; }
-  #modelos .model-card { display: none; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.2rem, 3vw, 3.5rem); min-height: 0; }
-  #modelos .model-card[data-active="true"] { display: grid; animation: model-enter 420ms cubic-bezier(.2,.75,.2,1) both; }
-  #modelos .model-preview-video { max-height: min(58svh, calc(var(--model-stage-height) - 7.5rem)); }
+  #modelos .models-cards { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; isolation: isolate; }
+  #modelos .model-card { display: none; grid-area: 1 / 1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(1.2rem, 3vw, 3.5rem); min-height: 0; }
+  #modelos .model-card[data-active="true"] { display: grid; z-index: 2; animation: model-enter 900ms cubic-bezier(.25,.65,.25,1) both; }
+  #modelos .model-card[data-leaving="true"] { display: grid; z-index: 1; pointer-events: none; animation: model-exit 900ms cubic-bezier(.25,.65,.25,1) both; }
+  #modelos .model-preview-video, #modelos .model-preview-image { max-height: min(58svh, calc(var(--model-stage-height) - 7.5rem)); }
   #modelos .model-details { gap: clamp(.6rem, 1.8svh, 1.2rem); }
   #modelos .model-details h3 { font-size: clamp(1.65rem, min(3vw, 5.6svh), 3.5rem); }
   #modelos .model-details p { font-size: clamp(.85rem, min(1.15vw, 2.3svh), 1.25rem); line-height: 1.5; }
   #modelos .model-thumbnails img { max-height: 13svh; }
   #modelos .model-cta a { padding-block: clamp(.5rem, 1.5svh, .875rem); }
-  @keyframes model-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes model-exit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-10px); } }
+  @keyframes model-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 }
